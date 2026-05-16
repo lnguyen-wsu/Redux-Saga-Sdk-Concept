@@ -1,0 +1,19 @@
+Steps to follow on the Sagas implementation
+1. Do the Sdk - api.js
+2. Do the features/reducer
+    initialState: {
+        data : null,
+        error: null, 
+        loading: false
+    }
+3. Install Sagas: npm i redux-saga
+4. Add Saga: weatherSaga by calling directly from the weatherReducer
+5. Add to the store:
+    import createSagaMiddleware from 'redux-saga'
+    import rootSaga from './saga/weatherSaga'
+    const sagaMiddleware = createSagaMiddleware()
+
+    ...
+    middleware: get() => get.concat(sagaMiddleware)
+    sagaMiddleware.run(rootSaga)
+6. Update the component just like how we use the reducer 
