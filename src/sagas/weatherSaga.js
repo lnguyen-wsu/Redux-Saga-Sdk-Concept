@@ -20,3 +20,25 @@ export default function* rootSaga(){
 }
 
 
+/*
+import {takeEvery, put} from 'redux-saga/effects' 
+import { fetchWeather, fetchWeatherError, fetchWeatherSuccess } from '../reducers/weatherReducer'
+import { getWeather } from '../sdk/getWeather'
+
+function* fetchWeatherSaga(){
+    try {
+        const data = yield getWeather()
+        yield put(fetchWeatherSuccess(data))
+    } catch (error) {
+        yield put(fetchWeatherError(error.message))
+    }
+}
+
+function* fetchWeatherSagaWatcher(){
+    yield takeEvery (fetchWeather.type, fetchWeatherSaga)
+}
+
+export default function* fetchWeatherRootSaga(){
+    yield fetchWeatherSagaWatcher()
+}
+*/
